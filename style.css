@@ -1,0 +1,486 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 18px;
+
+    font-family: Arial, sans-serif;
+    color: #203747;
+    background-color: #ffffff;
+
+    max-width: 1800px;
+    min-height: 100vh;
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: clamp(28px, 7.8vw, 52px);
+    font-weight: 400;
+}
+
+.header h1 span {
+    color: #d94c60;
+    font-weight: bold;
+}
+
+.layout {
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+        "filters"
+        "gallery";
+
+    gap: 14px;
+}
+
+
+.filters {
+    grid-area: filters;
+}
+
+.filter-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+}
+
+.filter-buttons label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 48px;
+    padding: 10px;
+
+    background-color: #e9eced;
+    border: 1px solid #d4d8da;
+    border-radius: 5px;
+
+    font-size: 18px;
+    text-align: center;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.filter-buttons label:hover {
+    background-color: #cdd5d9;
+}
+
+
+.calorie-filter {
+    display: none;
+}
+
+
+.gallery {
+    grid-area: gallery;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+
+    align-content: start;
+}
+
+.card {
+    overflow: hidden;
+    min-width: 0;
+    border-radius: 7px;
+}
+
+.card-main img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 5 / 3;
+
+    object-fit: cover;
+    object-position: top;
+}
+
+
+.card-title,
+.calories {
+    display: none;
+}
+
+
+.footer {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 20px 4px;
+    font-size: 15px;
+}
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+}
+
+.contacts a {
+    color: #527c98;
+}
+
+
+.filter-radio {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+#pie:checked ~ .gallery .card:not(.pie),
+#pastry:checked ~ .gallery .card:not(.pastry),
+#roll:checked ~ .gallery .card:not(.roll),
+#cake:checked ~ .gallery .card:not(.cake),
+#cheesecake:checked ~ .gallery .card:not(.cheesecake) {
+    display: none;
+}
+
+
+#pie:checked ~ .filters label[for="pie"],
+#pastry:checked ~ .filters label[for="pastry"],
+#roll:checked ~ .filters label[for="roll"],
+#cake:checked ~ .filters label[for="cake"],
+#cheesecake:checked ~ .filters label[for="cheesecake"] {
+    background-color: #b8c9d3;
+    border-color: #8da5b4;
+}
+
+
+#all:focus-visible ~ .filters label[for="all"],
+#pie:focus-visible ~ .filters label[for="pie"],
+#pastry:focus-visible ~ .filters label[for="pastry"],
+#roll:focus-visible ~ .filters label[for="roll"],
+#cake:focus-visible ~ .filters label[for="cake"],
+#cheesecake:focus-visible ~ .filters label[for="cheesecake"] {
+    outline: 2px solid #527c98;
+    outline-offset: 2px;
+}
+
+
+
+@media (min-width: 730px) {
+
+    body {
+        padding: 0 20px;
+    }
+
+    .header {
+        padding: 30px 0;
+    }
+
+    .header h1 {
+        font-size: 52px;
+    }
+
+
+    .filter-buttons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(2, auto);
+        grid-auto-flow: column;
+
+        gap: 14px 16px;
+    }
+
+    .filter-buttons label {
+        min-height: 54px;
+        font-size: 20px;
+    }
+
+
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .card {
+        background-color: #f4f5f6;
+        border: 1px solid #d5d8da;
+        border-radius: 5px;
+
+        transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+        box-shadow: 3px 4px 7px #00000040;
+    }
+
+    .card-main {
+        display: flex;
+        flex-direction: column;
+
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .card-main img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+
+        object-fit: cover;
+        object-position: top;
+    }
+
+
+    .card-title {
+        display: block;
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+
+    .calories {
+        display: none;
+    }
+
+
+    .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 25px 0 15px;
+        font-size: 16px;
+    }
+
+    .contacts {
+        flex-direction: column;
+    }
+
+}
+
+@media (width > 1200px) {
+
+    .header {
+        padding: 24px 0 30px;
+    }
+
+    .header h1 {
+        font-size: 54px;
+    }
+
+
+    .layout {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(220px, 20%);
+
+        grid-template-areas:
+            "gallery filters";
+
+        gap: 24px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+
+    .filters {
+        background-color: #f4f5f6;
+        border: 1px solid #d5d8da;
+        border-radius: 5px;
+
+        padding: 10px 25px 25px;
+    }
+
+    .filter-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .filter-buttons label {
+        min-height: 48px;
+        font-size: 18px;
+    }
+
+
+    .filter-buttons label[for="pie"] {
+        order: 1;
+    }
+
+    .filter-buttons label[for="roll"] {
+        order: 2;
+    }
+
+    .filter-buttons label[for="cheesecake"] {
+        order: 3;
+    }
+
+    .filter-buttons label[for="pastry"] {
+        order: 4;
+    }
+
+    .filter-buttons label[for="cake"] {
+        order: 5;
+    }
+
+    .filter-buttons label[for="all"] {
+        order: 6;
+    }
+
+
+    .calorie-filter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 24px;
+        margin-bottom: 35px;
+
+        font-size: 18px;
+    }
+
+    .calorie-filter p {
+        margin: 0;
+        text-align: center;
+    }
+
+    .range-slider {
+        position: relative;
+
+        width: 100%;
+        height: 2px;
+
+        margin: 22px 0 10px;
+
+        background: linear-gradient(
+            to right,
+            #bfc7cc 0%,
+            #bfc7cc 15%,
+            #527c98 15%,
+            #527c98 55%,
+            #bfc7cc 55%,
+            #bfc7cc 100%
+        );
+    }
+
+    .range-slider::before,
+    .range-slider::after {
+        content: "";
+
+        position: absolute;
+        top: 50%;
+
+        width: 15px;
+        height: 15px;
+
+        border-radius: 50%;
+        background-color: #203747;
+
+        transform: translate(-50%, -50%);
+        box-shadow: 0 2px 4px #00000050;
+    }
+
+    .range-slider::before {
+        left: 15%;
+    }
+
+    .range-slider::after {
+        left: 55%;
+    }
+
+
+    .card {
+        display: flex;
+        flex-direction: column;
+
+        min-height: 245px;
+    }
+
+    .card-main {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+
+        height: 174px;
+        flex-shrink: 0;
+
+        padding: 12px;
+        gap: 14px;
+    }
+
+
+    .card-main img {
+        width: 56%;
+        flex: 0 0 56%;
+
+        height: 145px;
+
+        object-fit: contain;
+        object-position: top center;
+    }
+
+    .card-title {
+        display: flex;
+        flex-direction: column;
+
+        min-width: 0;
+
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+
+    .calories {
+        display: block;
+
+        flex: 1;
+        padding: 16px 12px;
+
+        border-top: 1px solid #d5d8da;
+
+        font-size: 16px;
+    }
+
+
+    .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .contacts {
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .contacts a {
+        text-decoration: none;
+    }
+
+    .mail-icon {
+        display: none;
+    }
+
+}
